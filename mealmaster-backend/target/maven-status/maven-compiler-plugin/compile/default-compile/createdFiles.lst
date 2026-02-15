@@ -7,9 +7,13 @@ com/mealmaster/backend/entity/User.class
 com/mealmaster/backend/dto/OtpRequest.class
 com/mealmaster/backend/service/EmailService.class
 com/mealmaster/backend/config/SecurityConfig.class
+com/mealmaster/backend/entity/Review.class
 com/mealmaster/backend/controller/AuthController.class
 com/mealmaster/backend/config/DataInitializer.class
 com/mealmaster/backend/entity/Order.class
+com/mealmaster/backend/repository/ReviewRepository.class
+com/mealmaster/backend/controller/ReviewController.class
+com/mealmaster/backend/config/WebConfig.class
 com/mealmaster/backend/entity/User$Role.class
 com/mealmaster/backend/service/OtpService.class
 com/mealmaster/backend/MealMasterBackendApplication.class
@@ -24,7 +28,11 @@ com/mealmaster/backend/entity/Subscription$PlanType.class
 com/mealmaster/backend/security/JwtUtil.class
 com/mealmaster/backend/dto/OtpVerifyRequest.class
 com/mealmaster/backend/config/GlobalExceptionHandler.class
+com/mealmaster/backend/dto/PaymentRequest.class
+com/mealmaster/backend/controller/ImageUploadController.class
 com/mealmaster/backend/controller/SubscriptionController.class
 com/mealmaster/backend/dto/RegisterRequest.class
+com/mealmaster/backend/controller/ImageUploadController$UploadResponse.class
 com/mealmaster/backend/dto/LoginRequest.class
 com/mealmaster/backend/entity/Order$OrderStatus.class
+com/mealmaster/backend/controller/ReviewController$ReviewRequest.class

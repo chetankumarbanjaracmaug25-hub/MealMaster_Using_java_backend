@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useAuth } from "../auth/useAuth";
+import { apiRequest } from "../api/http";
 
 // Validation regex patterns
 const VALIDATION_PATTERNS = {
@@ -55,22 +56,16 @@ function Register() {
     if (emailError) return toast.error(emailError);
 
     try {
-      const response = await fetch('http://localhost:9090/api/auth/send-otp', {
+      const data = await apiRequest('/auth/send-otp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: formData.email })
+        body: { email: formData.email }
       });
-      const data = await response.json();
-      
-      if (response.ok) {
-        setOtpSent(true);
-        setStep(2);
-        toast.success('OTP sent to your email');
-      } else {
-        toast.error(data.message);
-      }
+
+      setOtpSent(true);
+      setStep(2);
+      toast.success('OTP sent to your email');
     } catch (err) {
-      toast.error('Failed to send OTP');
+      toast.error(err.message || 'Failed to send OTP');
     }
   };
 
@@ -80,21 +75,15 @@ function Register() {
     }
 
     try {
-      const response = await fetch('http://localhost:9090/api/auth/verify-otp', {
+      const data = await apiRequest('/auth/verify-otp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: formData.email, otp: formData.otp })
+        body: { email: formData.email, otp: formData.otp }
       });
-      const data = await response.json();
-      
-      if (response.ok) {
-        setStep(3);
-        toast.success('OTP verified successfully');
-      } else {
-        toast.error(data.message);
-      }
+
+      setStep(3);
+      toast.success('OTP verified successfully');
     } catch (err) {
-      toast.error('OTP verification failed');
+      toast.error(err.message || 'OTP verification failed');
     }
   };
 
@@ -177,108 +166,108 @@ function Register() {
 
       {step === 3 && (
         <Form onSubmit={handleRegister}>
-        <Form.Group className="mb-3">
-          <Form.Label>Role</Form.Label>
-          <Form.Select name="role" value={formData.role} onChange={handleChange}>
-            <option value="User">User</option>
-            <option value="Vendor">Vendor</option>
-            <option value="Admin">Admin</option>
-          </Form.Select>
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Role</Form.Label>
+            <Form.Select name="role" value={formData.role} onChange={handleChange}>
+              <option value="User">User</option>
+              <option value="Vendor">Vendor</option>
+              <option value="Admin">Admin</option>
+            </Form.Select>
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Name</Form.Label>
-          <Form.Control
-            type="text"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Name</Form.Label>
+            <Form.Control
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Email</Form.Label>
+            <Form.Control
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Mobile</Form.Label>
-          <Form.Control
-            type="text"
-            name="mobile"
-            value={formData.mobile}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Mobile</Form.Label>
+            <Form.Control
+              type="text"
+              name="mobile"
+              value={formData.mobile}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Password</Form.Label>
+            <Form.Control
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Address Line</Form.Label>
-          <Form.Control
-            type="text"
-            name="addressLine"
-            value={formData.addressLine}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Address Line</Form.Label>
+            <Form.Control
+              type="text"
+              name="addressLine"
+              value={formData.addressLine}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>City</Form.Label>
-          <Form.Control
-            type="text"
-            name="city"
-            value={formData.city}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>City</Form.Label>
+            <Form.Control
+              type="text"
+              name="city"
+              value={formData.city}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>State</Form.Label>
-          <Form.Control
-            type="text"
-            name="state"
-            value={formData.state}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>State</Form.Label>
+            <Form.Control
+              type="text"
+              name="state"
+              value={formData.state}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Pincode</Form.Label>
-          <Form.Control
-            type="text"
-            name="pincode"
-            value={formData.pincode}
-            onChange={handleChange}
-            required
-          />
-        </Form.Group>
+          <Form.Group className="mb-3">
+            <Form.Label>Pincode</Form.Label>
+            <Form.Control
+              type="text"
+              name="pincode"
+              value={formData.pincode}
+              onChange={handleChange}
+              required
+            />
+          </Form.Group>
 
-        <Button type="submit">Register</Button>
-        <Button variant="secondary" onClick={() => setStep(2)} className="ms-2">Back</Button>
-        <p className="mt-3">
-          Already registered? <Link to="/login">Login</Link>
-        </p>
+          <Button type="submit">Register</Button>
+          <Button variant="secondary" onClick={() => setStep(2)} className="ms-2">Back</Button>
+          <p className="mt-3">
+            Already registered? <Link to="/login">Login</Link>
+          </p>
         </Form>
       )}
     </Container>

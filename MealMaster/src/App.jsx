@@ -20,7 +20,7 @@ import ContactUs from './components/ContactUs.jsx';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       {/* Main layout container */}
       <div className="d-flex flex-column min-vh-100">
         <NavigationBar />
